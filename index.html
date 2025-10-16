@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erika Alejandra Checa Usiña - Hoja de Vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Variables CSS para facilitar el cambio de color */
+        :root {
+            --primary-color: #008080; /* Verde Azulado Fuerte */
+            --secondary-color: #006666; /* Verde Azulado Oscuro */
+            --accent-color: #40e0d0; /* Turquesa Brillante */
+            --light-bg: #FAF3E0; /* Fondo Crema Suave */
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow-light: rgba(255, 255, 255, 0.9); 
+            --shadow-dark: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            
+            /* RESTAURADO: Imagen de fondo original */
+            background-color: var(--light-bg);
+            background-image: url('FOTO PAGINA.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed;
+            position: relative; 
+        }
+
+        /* CAPA DE OSCURECIMIENTO LIGERO sobre la imagen de fondo (ajustado para la imagen original) */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Ligeramente más opaco para que el contenedor blanco resalte */
+            background: rgba(250, 243, 224, 0.92); 
+            z-index: -1; 
+        }
+
+        /* ANIMACIÓN: El contenedor inicia oculto */
+        .container {
+            display: flex;
+            min-height: 90vh;
+            background-color: var(--white); 
+            max-width: 1050px; 
+            margin: 30px auto; 
+            box-shadow: 15px 15px 40px rgba(0,0,0,0.25); /* Sombra más intensa */
+            border-radius: 25px; /* Bordes más redondeados */
+            overflow: hidden; 
+            z-index: 1; 
+            position: relative; 
+            opacity: 0; 
+            transform: translateY(20px); /* Inicia un poco más abajo */
+            transition: opacity 1s ease-out, transform 1s ease-out; 
+        }
+
+        .container.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 350px; 
+            background: linear-gradient(155deg, var(--primary-color), var(--secondary-color)); /* Nuevo ángulo para más dinamismo */
+            color: var(--white);
+            padding: 40px 30px; 
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2); 
+            text-align: center;
+            border-top-left-radius: 25px; /* Coincide con el contenedor */
+            border-bottom-left-radius: 25px; /* Coincide con el contenedor */
+            clip-path: polygon(0 0, 100% 0, 100% 98%, 0 100%); /* Mantener el corte diagonal */
+            transition: clip-path 0.5s ease-in-out;
+        }
+        
+        @media (min-width: 901px) {
+            .container:hover .sidebar {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); 
+            }
+        }
+
+        /* FOTO DE PERFIL CENTRADA */
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 25px; 
+            border: 6px solid transparent; /* Borde transparente para el degradado */
+            object-fit: cover;
+            display: block; 
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Animación más elástica */
+            box-shadow: 0 0 20px rgba(0,0,0,0.6); /* Sombra más pronunciada */
+
+            /* TOQUE ESPECIAL: Degradado como borde */
+            background-image: linear-gradient(to right, var(--accent-color), #87CEEB); /* Degradado turquesa a azul cielo */
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.1) rotate(7deg); /* Escala y rotación más dramáticas */
+            background-image: linear-gradient(to right, #87CEEB, var(--accent-color)); /* Degradado inverso al hover */
+        }
+
+        .name {
+            font-size: 30px; /* Tamaño aún más grande */
+            font-weight: 900; /* Extra bold para impacto */
+            margin-bottom: 35px;
+            color: var(--white);
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 2.5px; 
+            text-shadow: 2px 2px 7px rgba(0,0,0,0.5); /* Sombra de texto más definida */
+        }
+
+        .section-title {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 20px;
+            margin: 30px 0 20px 0;
+            border-radius: 12px; /* Bordes un poco más redondeados */
+            font-weight: 600; /* Un poco más de peso */
+            font-size: 18px; /* Tamaño ligeramente mayor */
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* TOQUE ESPECIAL: Efecto hover en títulos del sidebar */
+        .section-title:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.4);
+            background-color: var(--primary-color); /* Ligeramente más claro */
+        }
+
+        .contact-info {
+            padding: 0 10px;
+        }
+
+        .contact-item {
+            margin-bottom: 20px; /* Más espacio */
+            display: flex;
+            align-items: center; 
+            text-align: left;
+        }
+
+        .contact-item i {
+            margin-right: 18px; /* Más espacio */
+            min-width: 25px; /* Icono un poco más grande */
+            color: var(--accent-color);
+            font-size: 1.3em; /* Icono un poco más grande */
+            transition: transform 0.3s ease-out; /* Animación para el icono */
+        }
+        /* TOQUE ESPECIAL: Animación en íconos de contacto */
+        .contact-item:hover i {
+            transform: translateX(-5px) scale(1.1);
+        }
+
+        .links {
+            padding: 0 10px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px; /* Más espacio */
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400; /* Texto más ligero */
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Animación más suave */
+        }
+
+        .link-item:hover {
+            color: var(--accent-color);
+            transform: translateX(15px) scale(1.02); /* Deslizamiento y pequeña escala */
+            text-shadow: 0 0 8px rgba(255,255,255,0.7); /* Sombra para el texto del link */
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 45px; /* Más padding */
+            background-color: var(--white); 
+            overflow-y: auto;
+        }
+
+        /* ESTILO NEUMORFISMO PARA SECCIONES */
+        .section {
+            background: var(--light-bg); 
+            border-radius: 20px; /* Bordes más redondeados */
+            padding: 35px; /* Más padding */
+            margin-bottom: 40px; /* Más espacio entre secciones */
+            box-shadow: 7px 7px 20px rgba(0, 0, 0, 0.1), 
+                        -7px -7px 20px var(--shadow-light); 
+            transition: all 0.4s ease-in-out; 
+        }
+        
+        .section:hover {
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.08), 
+                        -3px -3px 8px var(--shadow-light);
+            transform: translateY(2px) scale(0.99); /* Simula una pulsación más suave */
+            background-color: #FFFDF8; 
+        }
+
+        .section-title-main {
+            color: var(--primary-color);
+            font-size: 32px; /* Títulos principales aún más grandes */
+            font-weight: 900; /* Extra bold */
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 4px solid var(--accent-color); /* Borde más grueso */
+            text-align: center; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        /* TOQUE ESPECIAL: Hover en títulos principales */
+        .section-title-main:hover {
+            color: var(--secondary-color);
+            transform: scale(1.01);
+        }
+
+        .biography {
+            line-height: 2; /* Mayor espacio entre líneas */
+            text-align: justify;
+            font-size: 16px; /* Texto biográfico más grande */
+            font-weight: 300; /* Peso de fuente más ligero para lectura */
+            color: #444;
+        }
+        .biography p {
+            margin-bottom: 1.2em; /* Más espacio entre párrafos */
+        }
+
+        .interests-list {
+            padding-left: 25px; /* Más indentación */
+            margin: 25px 0;
+            font-size: 15px;
+        }
+
+        .interests-list li {
+            margin-bottom: 15px; /* Más espacio entre ítems */
+            padding-left: 12px;
+            list-style: none; /* Eliminar bullet por defecto */
+            position: relative;
+        }
+        .interests-list li::before { /* TOQUE ESPECIAL: Bullet personalizado */
+            content: '•'; 
+            color: var(--accent-color);
+            font-size: 1.5em;
+            position: absolute;
+            left: -5px;
+            top: -2px;
+            font-weight: bold;
+        }
+        .interests-list li span {
+            color: var(--text-color);
+            font-weight: 400;
+        }
+        
+        .academic-info .academic-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+        .academic-info p {
+            font-size: 16px;
+            color: #555;
+        }
+        .academic-info strong {
+            color: var(--primary-color);
+        }
+
+
+        /* Portfolio Tabs */
+        .portfolio-tabs {
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 28px;
+            justify-content: center; 
+            flex-wrap: wrap; /* Permitir que los botones salten de línea */
+        }
+
+        .tab-button {
+            background: var(--white);
+            border: none;
+            padding: 14px 28px; /* Más padding */
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary-color);
+            transition: all 0.3s ease-in-out; 
+            border-bottom: 3px solid transparent;
+            margin: 0 7px 10px 7px; /* Margen inferior para mejor espaciado en wrap */
+            border-radius: 10px 10px 0 0; /* Bordes más suaves */
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.08); /* Sombra inicial */
+        }
+
+        .tab-button.active {
+            color: var(--white);
+            background-color: var(--primary-color);
+            border-bottom: 4px solid var(--accent-color); /* Borde más grueso */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Sombra más fuerte */
+            transform: translateY(-4px); /* Elevación más pronunciada */
+            font-weight: 700;
+        }
+
+        .tab-button:hover:not(.active) {
+            background-color: #e6f2f2; /* Color más claro al pasar el ratón */
+            color: var(--primary-color);
+            transform: translateY(-2px); /* Elevación sutil */
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .project-item, .courses-list li, .experience-item {
+            background: var(--white); 
+            border: 1px solid #e5e5e5;
+            border-radius: 12px; /* Bordes más redondeados */
+            padding: 22px; /* Más padding */
+            margin-bottom: 18px; /* Más espacio */
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease-out;
+        }
+
+        .project-item:hover, .courses-list li:hover, .experience-item:hover {
+            box-shadow: 5px 5px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+            background-color: #fcfcfc;
+        }
+
+        .project-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 18px; /* Título de proyecto más grande */
+            margin-bottom: 12px;
+        }
+
+        .project-details {
+            font-size: 15px; /* Detalles más legibles */
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .experience-year {
+            font-weight: 800; /* Año más impactante */
+            color: var(--secondary-color); /* Color más profundo */
+            font-size: 20px; 
+            margin-bottom: 10px; 
+            display: block;
+        }
+
+        .experience-description {
+            font-size: 16px; /* Descripción de experiencia más legible */
+            color: var(--text-color);
+            line-height: 1.7;
+            margin-bottom: 5px; 
+        }
+        
+        .quote {
+            font-style: italic; /* Restaurar itálica para citas */
+            color: var(--secondary-color);
+            border-left: 7px solid var(--accent-color);
+            padding: 18px 28px; /* Más padding */
+            margin: 30px 0;
+            background-color: var(--white); 
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                margin: 0 auto; 
+                border-radius: 0; 
+                box-shadow: none; 
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 25px;
+                border-radius: 0; 
+                box-shadow: none;
+                clip-path: none; /* Desactivar el clip-path en móviles */
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+
+            .profile-photo:hover {
+                transform: scale(1.05) rotate(2deg); /* Menos dramático en móvil */
+            }
+
+            .tab-buttons {
+                justify-content: space-around; /* Distribuir botones en móvil */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="cv-container">
+        <div class="sidebar">
+            
+            <img class="profile-photo" 
+                 src="FOTOFRAFIA.png" 
+                 alt="Foto de Perfil de Erika Alejandra Checa Usiña">
+
+            <div class="name">ERIKA ALEJANDRA<br>CHECA USIÑA</div>
+
+            <div class="section-title">DATOS DE CONTACTO</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <div>erika.checa@upec.edu.ec</div>
+                        <div>alejandra18erika@gmail.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>0989683745</div>
+                </div>
+            </div>
+
+            <div class="section-title">LINKS EXTERNOS</div>
+            <div class="links">
+                
+                <a href="https://drive.google.com/file/d/10zZfAuGRKvUwz29Fa1qBsG7w3gE-S-Pg/view" target="_blank" class="link-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Hoja de Vida (Drive)</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/erika-alejandra-checa-usiña-196038142" target="_blank" class="link-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>Visitar LinkedIn</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title-main">BIOGRAFÍA</h2>
+                <div class="biography">
+                    <p>Profesional en Logística y Transporte con formación en la Universidad Politécnica Estatal del Carchi, con experiencia en el ámbito empresarial. Se ha especializado en la optimización de procesos dentro de la cadena de suministro, la gestión eficiente del transporte y la implementación de estrategias orientadas a la mejora continua. Su visión se enfoca en alcanzar la excelencia operativa mediante el uso de tecnologías emergentes, herramientas digitales y soluciones innovadoras que permiten automatizar procesos, incrementar la productividad y reducir costos en las organizaciones.</p>
+                    
+                    <p>A lo largo de su carrera, ha consolidado una sólida combinación de conocimientos técnicos y experiencia práctica que le brindan una visión integral de la logística y el transporte. Esta preparación le permite analizar de manera crítica la gestión de inventarios, el diseño de rutas de transporte, la planificación del flujo de mercancías y la optimización de cadenas de suministro. Asimismo, su capacidad para integrar tecnologías digitales en la gestión logística le permite proponer soluciones innovadoras y estratégicas.</p>
+                    
+                    <p>Su adaptabilidad y aprendizaje continuo le facilitan mantenerse vigente en un entorno competitivo, respondiendo con criterio técnico a los retos de la globalización y la transformación digital del sector.</p>
+                    
+                    <p>En el ámbito personal y profesional, se distingue por su responsabilidad, organización y liderazgo colaborativo. Cuenta con habilidades comunicativas que le permiten trabajar en equipo y dirigir proyectos con compromiso, creatividad y visión estratégica. Asimismo, demuestra un marcado interés por la actualización permanente, lo que refuerza su perfil como una profesional íntegra, proactiva y orientada a resultados, capaz de generar soluciones sostenibles y de impacto positivo en la cadena logística y en las empresas donde se desempeñe.</p>
+                </div>
+
+                <div class="quote">
+                    "La logística es el arte de coordinar recursos y procesos para alcanzar la excelencia operativa en un mundo en constante movimiento."
+                </div>
+
+                <div class="academic-info">
+                    <div class="academic-title">FORMACIÓN ACADÉMICA</div>
+                    <p><strong>Universidad Politécnica Estatal del Carchi</strong><br>
+                    Ingeniería en Logística y Transporte<br>
+                    </p>
+                </div>
+
+                <h3>Intereses Profesionales:</h3>
+                <ol class="interests-list">
+                    <li><span>Logística y Transporte – Administración de la cadena de suministro</span></li>
+                    <li><span>Logística y Transporte – Control y manejo de inventarios</span></li>
+                    <li><span>Logística y Transporte – Planificación y organización de rutas de transporte</span></li>
+                    <li><span>Comercio Exterior – Tramitación y control de documentos aduaneros</span></li>
+                    <li><span>Comercio Exterior – Coordinación de operaciones de transporte multimodal</span></li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title-main">PORTAFOLIO DE PROYECTOS</h2>
+                
+                <div class="portfolio-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" onclick="openTab(event, 'research')">PROYECTOS INVESTIGACIÓN</button>
+                        <button class="tab-button" onclick="openTab(event, 'courses')">CURSOS</button>
+                        <button class="tab-button" onclick="openTab(event, 'experience')">EXPERIENCIA</button>
+                    </div>
+
+                    <div id="research" class="tab-content active">
+                        <div class="project-item">
+                            <div class="project-title">ANÁLISIS DE LA CADENA LOGÍSTICA EN LA COMERCIALIZACIÓN DE TOMATE DE ÁRBOL DESDE EL ECUADOR HACIA MERCADOS INTERNACIONALES</div>
+                            <div class="project-details">
+                                <p>Investigación sobre la optimización de la cadena de suministro para productos agrícolas ecuatorianos, enfocada en mejorar la competitividad en mercados internacionales.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="courses" class="tab-content">
+                        <ul class="courses-list">
+                            <li>
+                                <div class="project-title">Práctica de llenado de declaraciones aduaneras</div>
+                                <div class="project-details">Duración: 10 horas. My Intelecto. 12/11/2024 – 24/11/2024.</div>
+                            </li>
+                            <li>
+                                <div class="project-title">VII Congreso Internacional de Ciencias Económicas y Sociales de Innovacion y Cultura</div>
+                                <div class="project-details">Duración: 06 - 07 - 2024.</div>
+                            </li>
+                            <li>
+                                <div class="project-title">VIII Congreso Internacional de Ciencias Economicas y Sociales de Innovacion y Cultura</div>
+                                <div class="project-details">Duración: 24 horas.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="experience" class="tab-content">
+                        <ul class="experience-list">
+                            <li class="experience-item">
+                                <div class="experience-year">2024</div>
+                                <p class="experience-description">
+                                    <b>Práctica de llenado de declaraciones aduaneras.</b> Duración: 10 horas. My Intelecto.
+                                </p>
+                                <p class="experience-description">
+                                    <b>Coordinadora en el área de recepción y despacho de pedidos.</b>
+                                </p>
+                            </li>
+                            <li class="experience-item">
+                                <div class="experience-year">2023</div>
+                                <p class="experience-description">
+                                    <b>TransBolivariana</b> – Tulcán, Ecuador.
+                                </p>
+                                <p class="experience-description">
+                                    Despacho de mercancía y manejo del <b>Ecuapass</b>.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para cambiar entre pestañas (Tabs)
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            const tabButtons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+        
+        // Función de animación al cargar la página (Fade-in)
+        document.addEventListener('DOMContentLoaded', () => {
+            // Activa la animación del contenedor
+            document.getElementById('cv-container').classList.add('loaded');
+            
+            // Activa la primera pestaña por defecto
+            document.querySelector('.tab-buttons .tab-button').classList.add('active');
+            document.getElementById('research').classList.add('active');
+        });
+    </script>
+</body>
+</html>
